@@ -8,6 +8,7 @@ Vagrant.configure(2) do |config|
     config.vm.synced_folder ".", "/vagrant"
     config.ssh.extra_args = ["-t", "cd /vagrant; bash --login"]
     config.ssh.forward_agent = true  
+    # Ensure Python 3.13+ is available for latest Zydra.py compatibility
     config.vm.provision "shell", path: "script.sh"
 end
   
